@@ -1,35 +1,28 @@
 package com.actividad.grupal4.punto1;
 
+import java.util.Scanner;
 import java.util.function.Consumer;
 
 public class PruebaExcepciones {
 
-    public static void ejecutar(Consumer<String> salida) {
+    static void dividir(double dividendo, double divisor, Consumer<String> salida) {
         try {
-            salida.accept("Ingresando al primer try");
-            double cociente = 10000 / 0;
-            salida.accept("Después de la división");
+            double resultado = dividendo / divisor;
+            if (Double.isInfinite(resultado)) {
+                throw new ArithmeticException("/ by zero");
+            }
+            salida.accept("Resultado = " + resultado);
         } catch (ArithmeticException e) {
-            salida.accept("División por cero");
-        } finally {
-            salida.accept("Ingresando al primer finally");
-        }
-
-        try {
-            salida.accept("Ingresando al segundo try");
-            Object objeto = null;
-            objeto.toString();
-            salida.accept("Imprimiendo objeto");
-        } catch (ArithmeticException e) {
-            salida.accept("División por cero");
-        } catch (Exception e) {
-            salida.accept("Ocurrió una excepción");
-        } finally {
-            salida.accept("Ingresando al segundo finally");
+            salida.accept("Error: no se puede dividir por cero");
         }
     }
 
     public static void main(String[] args) {
-        ejecutar(System.out::println);
+        Scanner teclado = new Scanner(System.in);
+        System.out.print("Dividendo = ");
+        double dividendo = teclado.nextDouble();
+        System.out.print("Divisor = ");
+        double divisor = teclado.nextDouble();
+        dividir(dividendo, divisor, System.out::println);
     }
 }
